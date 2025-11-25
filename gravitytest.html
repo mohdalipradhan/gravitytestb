@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+@media (max-width : 760px) {
+    .images_custom {
+        width: 67px !important;
+        height: 28px !important;
+    }
+    .women_custom_visible {
+        font-size: 14px !important;
+        font-weight: 400;
+    }
+    .text_decoration_hear_custom{
+        font-size: 11px !important;
+    }
+    .parent_container_seta{
+        width: 100% !important;
+        padding: 8px !important;
+        gap: 10px !important;
+    }
+    .sub_bold_text {
+        font-size: 14px !important;
+    }
+}
+.parent_container_seta .images_custom {
+    width: 84px;
+    height: 36px;
+}
+.parent_container_seta {
+    width: fit-content !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10.67px;
+    gap: 16px;
+    padding: 10px;
+    background: linear-gradient(#EEC5EE, #FFB1FE);
+}
+.text_container_custom {
+    display: flex;
+    flex-direction: column;
+}
+.text_decoration_hear_custom {
+    text-decoration: underline #BA2AB9;
+    display: inline-flex;
+    gap: 2.67px;
+    color: #BA2AB9;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.women_custom_visible {
+    font-family: 'Poppins';
+    font-size: 16px;
+    font-weight: 400;
+ 	text-align: left !important;
+}
+.sub_bold_text {
+    color: #BA2AB9;
+    font-weight: 600;
+    font-size: 16px;
+}
+</style>
+<div class="parent_container_seta">
+    <img class="images_custom"
+        src="https://images.clickfunnels.com/5a/150000ce1f4abaa8cce389ae4d9dfa/GravityImage.png"
+        alt="testimonial">
+    <div class="text_container_custom">
+        <span class="women_custom_visible">
+            <span class="sub_bold_text">Amy, Sarah And 89 Others</span> Joined The 6 Week Program in Last 24 Hrs.
+        </span>
+    </div>
+</div>
+
+<script>
+
+// ---------- 10 DAYS DATA SET ----------
+const dataSets = [
+    { names: ["Amy", "Sarah"], others: 85 },
+    { names: ["Angie", "Rachel"], others: 57 },
+    { names: ["Emily", "Grace"], others: 92 },
+    { names: ["Hannah", "Sophie"], others: 76 },
+    { names: ["Lily", "Chloe"], others: 64 },
+    { names: ["Olivia", "Ella"], others: 48 },
+    { names: ["Ava", "Natalie"], others: 83 },
+    { names: ["Mia", "Isabelle"], others: 51 },
+    { names: ["Charlotte", "Zara"], others: 97 },
+    { names: ["Victoria", "Madison"], others: 72 }
+];
+
+// ---------- GET DAY INDEX (1–10 LOOP) ----------
+const today = new Date();
+const day = today.getDate();            // Example: 25
+const index = (day % 10);               // Makes it rotate 0–9 always
+
+// ---------- PICK DATA BASED ON DAY ----------
+const selected = dataSets[index];
+const name1 = selected.names[0];
+const name2 = selected.names[1];
+const others = selected.others;
+
+// ---------- INJECT TEXT ----------
+document.addEventListener("DOMContentLoaded", function () {
+    const target = document.querySelector(".sub_bold_text");
+
+    if (target) {
+        target.textContent = `${name1}, ${name2} And ${others} Others`;
+    }
+});
+</script>
+
+
+</body>
+</html>
